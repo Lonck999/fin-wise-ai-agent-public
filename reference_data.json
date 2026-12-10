@@ -1,0 +1,173 @@
+{
+  "version": "1.1",
+  "last_updated": "2026-06-10",
+  "note": "台灣金融基礎參考數據。法規每年可能調整，使用前請確認數值仍為最新版本。本版於 2026-06-10 新增 114 年度（2025）所得稅資料、更新 2026 年（115年）勞保／健保費率，並新增信用卡法定利率上限參考（均依官方公告查證，見各區塊 source）。",
+
+  "tax_rules": {
+    "2024": {
+      "year": 2024,
+      "filing_year": 2025,
+      "note": "2024 年度（113 年度）所得（2025 年 5 月申報）。本節已於 2026-06-10 依財政部公告校正（原資料誤植為 112 年度數值）。",
+      "exemption_per_person": 97000,
+      "standard_deduction": {
+        "single": 131000,
+        "married": 262000
+      },
+      "special_deductions": {
+        "salary": 218000,
+        "disability": 218000,
+        "elderly_age": 70,
+        "elderly_amount": 145500
+      },
+      "brackets": [
+        { "min": 0,       "max": 590000,   "rate": 0.05, "progressive_difference": 0       },
+        { "min": 590001,  "max": 1330000,  "rate": 0.12, "progressive_difference": 41300   },
+        { "min": 1330001, "max": 2660000,  "rate": 0.20, "progressive_difference": 147700  },
+        { "min": 2660001, "max": 4980000,  "rate": 0.30, "progressive_difference": 413700  },
+        { "min": 4980001, "max": null,     "rate": 0.40, "progressive_difference": 911700  }
+      ],
+      "basic_income_tax_threshold": 7500000,
+      "source": "財政部賦稅署 公告113年度綜合所得稅及所得基本稅額相關免稅額、扣除額、課稅級距及計算退職所得定額免稅之金額（https://www.dot.gov.tw/singlehtml/ch26?cntId=4f6f6548c2e049a1b0e9fe4385fd9f0a），交叉比對蔡佳峻會計師稅務相談室 2024 級距整理頁"
+    },
+    "2025": {
+      "year": 2025,
+      "filing_year": 2026,
+      "note": "2025 年度（114 年度）所得（2026 年 5 月申報）。114 年度適用之物價指數較 113 年度上漲 2.29%，未達法定調整門檻（須累計上漲達 3% 以上才調整），故免稅額、扣除額、課稅級距與 113（2024）年度相同。",
+      "exemption_per_person": 97000,
+      "standard_deduction": {
+        "single": 131000,
+        "married": 262000
+      },
+      "special_deductions": {
+        "salary": 218000,
+        "disability": 218000,
+        "elderly_age": 70,
+        "elderly_amount": 145500
+      },
+      "brackets": [
+        { "min": 0,       "max": 590000,   "rate": 0.05, "progressive_difference": 0       },
+        { "min": 590001,  "max": 1330000,  "rate": 0.12, "progressive_difference": 41300   },
+        { "min": 1330001, "max": 2660000,  "rate": 0.20, "progressive_difference": 147700  },
+        { "min": 2660001, "max": 4980000,  "rate": 0.30, "progressive_difference": 413700  },
+        { "min": 4980001, "max": null,     "rate": 0.40, "progressive_difference": 911700  }
+      ],
+      "basic_income_tax_threshold": 7500000,
+      "source": "財政部賦稅署 公告114年度綜合所得稅及所得基本稅額相關免稅額、扣除額、課稅級距及計算退職所得定額免稅之金額（https://www.dot.gov.tw/singlehtml/ch26?cntId=f55dca4144f54f7195a5ddfce4c08fbe）"
+    }
+  },
+
+  "labor_insurance": {
+    "note": "勞工保險（勞保），2026 年（115 年）費率。費率自 2025-01-01 起由 12% 調整為 12.5%（普通事故保險 11.5% + 就業保險 1%），2026 年維持不變。原本欄位中的 insured_salary_levels（26 級、上限 87,600）經查證與官方分級表不符，已移除並改列首尾級距，完整 11 級分級表請至勞保局網站確認。",
+    "premium_rate": 0.125,
+    "ordinary_accident_rate": 0.115,
+    "employment_insurance_rate": 0.01,
+    "employee_share": 0.20,
+    "employer_share": 0.70,
+    "government_share": 0.10,
+    "employee_effective_rate": 0.025,
+    "min_insured_salary": 29500,
+    "max_insured_salary": 45800,
+    "occupational_injury_max_insured_salary": 72800,
+    "retirement_formula": "平均月投保薪資 × 年資 × 1.55%（舊制）",
+    "source": "勞動部勞工保險局 勞工保險投保薪資分級表（https://www.bli.gov.tw/0005475.html）；115年(2026年)勞保、健保、勞退級距及負擔金額總表（https://api.example.com/blog/insurance-act-2026）"
+  },
+
+  "labor_pension": {
+    "note": "勞工退休金（新制，個人帳戶制），2024 年",
+    "mandatory_employer_rate": 0.06,
+    "voluntary_employee_max_rate": 0.06,
+    "voluntary_tax_benefit": "全額列為個人薪資所得扣除（不計入當年所得），每年上限 = 月薪 × 6% × 12",
+    "max_contribution_base_monthly": 150000,
+    "management_by": "勞動部勞工退休基金監理會",
+    "source": "勞動部 2024"
+  },
+
+  "national_health_insurance": {
+    "note": "全民健康保險，2026 年（115 年）費率。一般保險費率維持 5.17%、補充保險費率維持 2.11%（與 2024 年相同，未調整）；115 年投保金額分級表第一級調整為 29,500 元、最高為 313,000 元（共 12 級）",
+    "premium_rate": 0.0517,
+    "employee_share": 0.30,
+    "employer_share": 0.60,
+    "government_share": 0.10,
+    "employee_effective_rate": 0.01551,
+    "supplementary_premium_rate": 0.0211,
+    "supplementary_applicable": [
+      "股利收入（超過 2 萬元）",
+      "利息收入（超過 2 萬元）",
+      "兼職所得（超過 2 萬元）",
+      "執行業務收入",
+      "租金收入"
+    ],
+    "min_insured_amount": 29500,
+    "max_insured_amount": 313000,
+    "source": "衛生福利部中央健康保險署 115年度全民健康保險費用負擔金額對照參考用表（https://www.nhi.gov.tw/ch/cp-19418-9eefb-2576-1.html）；2026年保費費率確定維持5.17%報導（https://tw.news.yahoo.com/明年健保費確定不漲-健保會：費率維持517-081417694.html）"
+  },
+
+  "credit_card": {
+    "note": "信用卡循環信用利率，依銀行法第47-1條第2項規定，自2015-09-01起循環信用利率上限為年利率15%；個別銀行實際利率依持卡人信用狀況浮動，約5%~15%。fin-wise calc allocation --cards 若省略 annual_rate，套用 default_annual_rate。",
+    "statutory_max_annual_rate": 0.15,
+    "default_annual_rate": 0.15,
+    "source": "金融監督管理委員會 銀行法信用卡及現金卡利率上限調降之說明（https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=201508310003）"
+  },
+
+  "benchmarks": {
+    "note": "個人財務健康基準值（建議參考，非強制規定）",
+    "emergency_fund": {
+      "minimum_months": 3,
+      "recommended_months": 6,
+      "high_risk_months": 9,
+      "description": "以月均總支出為基準"
+    },
+    "savings_rate": {
+      "minimum": 0.10,
+      "good": 0.20,
+      "excellent": 0.30,
+      "description": "月儲蓄率 = (收入 - 支出) / 收入"
+    },
+    "debt_to_income": {
+      "housing_max": 0.28,
+      "total_max": 0.36,
+      "description": "月還款總額 / 月收入，含房貸建議不超過 28%，含所有債務不超過 36%"
+    },
+    "liquidity_ratio": {
+      "minimum_months": 3,
+      "description": "流動資產 / 月均支出"
+    },
+    "investment_ratio": {
+      "description": "投資資產佔淨值比，依年齡調整：25 歲建議 80% 股票；50 歲建議 50% 股票",
+      "age_based_stock_pct": "110 - 年齡（保守法則）"
+    },
+    "life_insurance": {
+      "multiple": 10,
+      "formula": "年收入 × 10 + 負債總額 + 受扶養人數 × dependent_addition_per_person",
+      "dependent_addition_per_person": 1000000,
+      "description": "收入替代法為主（年收入×10+負債），受扶養人愈多建議保額愈高；dependent_addition_per_person 為每位受扶養人額外教育/生活預備金的試算假設值（非法規數值，可由使用者依實際情況調整）"
+    },
+    "retirement": {
+      "income_replacement_rate": 0.70,
+      "life_expectancy": 85,
+      "inflation_rate": 0.02,
+      "description": "退休後所需 = 退休前月收入 × 70%，預期壽命 85 歲"
+    }
+  },
+
+  "allocation_strategies": {
+    "50_30_20": {
+      "needs": 0.50,
+      "wants": 0.30,
+      "savings": 0.20,
+      "description": "標準 50/30/20 法則：必要支出 / 彈性消費 / 儲蓄投資"
+    },
+    "60_20_20": {
+      "needs": 0.60,
+      "wants": 0.20,
+      "savings": 0.20,
+      "description": "保守型：提高必要支出比例（適合高固定支出者）"
+    },
+    "40_20_40": {
+      "needs": 0.40,
+      "wants": 0.20,
+      "savings": 0.40,
+      "description": "積極儲蓄型：提高儲蓄投資比例（適合高收入低支出者）"
+    }
+  }
+}

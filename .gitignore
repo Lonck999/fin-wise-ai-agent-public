@@ -1,0 +1,12 @@
+# Rust build
+target/
+
+# macOS
+.DS_Store
+
+# 個人設定（含本地路徑，不進版控）
+config.json
+
+# IDE
+.vscode/
+.idea/

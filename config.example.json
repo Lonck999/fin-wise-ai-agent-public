@@ -1,0 +1,17 @@
+{
+  "active_member": "me",
+  "base_dir": "/path/to/fin-wise-ai-agent",
+  "members": [
+    {
+      "id": "me",
+      "name": "Your Name",
+      "role": "primary",
+      "allocation_strategy": "50/30/20",
+      "allocation": {
+        "needs": 0.50,
+        "wants": 0.30,
+        "savings": 0.20
+      }
+    }
+  ]
+}
